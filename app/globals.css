@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Account for the sticky nav when jumping to anchors */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    /* Clean, premium light base */
+    @apply bg-white text-charcoal font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-turf text-bone;
+  }
+
+  /* Tight display headings by default */
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Section eyebrow / kicker label */
+  .kicker {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-turf;
+  }
+
+  .kicker::before {
+    content: "";
+    @apply h-px w-8 bg-turf;
+  }
+
+  /* Big section heading helper */
+  .section-title {
+    @apply text-balance font-display text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl;
+  }
+
+  /* Elevated light card */
+  .card-light {
+    @apply rounded-3xl border border-charcoal/10 bg-white transition-all duration-300;
+  }
+
+  /* Primary pill button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wide transition-all duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-turf;
+  }
+
+  .btn-primary {
+    @apply btn bg-turf text-bone hover:bg-turf-dark hover:-translate-y-0.5 hover:shadow-xl hover:shadow-turf/25;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-charcoal ring-1 ring-charcoal/10 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10;
+  }
+
+  .btn-outline {
+    @apply btn border border-charcoal/25 bg-transparent text-charcoal hover:border-charcoal hover:bg-charcoal/5 hover:-translate-y-0.5;
+  }
+
+  .btn-dark {
+    @apply btn bg-charcoal text-bone hover:bg-charcoal-700 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20;
+  }
+}
+
+@layer utilities {
+  /* Subtle concrete grain overlay — drop onto dark sections */
+  .texture-grain::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-grain opacity-[0.05] mix-blend-overlay;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hairline separator between stacked light sections */
+  .edge-top {
+    @apply border-t border-charcoal/10;
+  }
+}
