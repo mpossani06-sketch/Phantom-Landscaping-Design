@@ -1,78 +1,61 @@
-# 🔔 Get a text + email every time someone fills out the form
+# 🔔 Get an email every time someone fills out the form
 
-When a visitor submits the contact form, the site sends:
+When a visitor submits the contact form, you get an **email** at
+phantomlandscapingdesign@gmail.com with their name, phone, project, and message
+— plus a **ready-to-send reply already written for you**. Your phone's mail app
+pushes it instantly, so it lands like a text alert.
 
-- a **full email** to your inbox (`NOTIFY_EMAIL`), and
-- a **short text** to your phone via T-Mobile's free email-to-text gateway
-  (`NOTIFY_PHONE@tmomail.net`).
-
-It all runs through one free tool — **Resend** — which sends the mail.
+It runs on **Web3Forms** (free, no account, no website domain needed).
 
 ---
 
-## Setup (about 10 minutes)
+## Setup (about 1 minute)
 
-### 1. Create a free Resend account
+1. Go to **https://web3forms.com**.
+2. Type in **phantomlandscapingdesign@gmail.com** and hit create — they email you
+   an **access key** (a long code). No password, no signup.
+3. Paste that key into **`.env.local`**:
+   ```
+   NEXT_PUBLIC_WEB3FORMS_KEY=your-access-key-here
+   ```
+   (Or just send me the key and I'll paste it in.)
+4. Rebuild/restart, submit a test from the site, and check your inbox.
 
-1. Go to **https://resend.com** and sign up (free — 3,000 emails/month).
-2. In the dashboard: **API Keys → Create API Key**. Copy it (starts with `re_`).
+That's it. Free for up to 250 submissions/month.
 
-### 2. Fill in `.env.local`
+---
 
-Open **`.env.local`** in the project and set:
+## What the email looks like
 
 ```
-RESEND_API_KEY=re_your_key_here
-NOTIFY_EMAIL=your-email@gmail.com
-NOTIFY_PHONE=9165550142          # your number, digits only
-SMS_GATEWAY_DOMAIN=tmomail.net   # already correct for T-Mobile
+New lead: Jane Doe — Custom Patio
+
+Name:           Jane Doe
+Email:          jane@email.com   ← reply goes straight to her
+Phone:          (916) 555-0123
+Project type:   Custom Patio
+Message:        Looking to redo my back patio before summer.
+
+Suggested reply:
+Hi Jane, thanks so much for reaching out to Phantom Landscaping and Design —
+I really appreciate it! I'd love to help with your custom patio. The best next
+step is a quick, free on-site visit so I can take exact measurements and get you
+a precise quote. What days or times work best for you this week or next?
+Looking forward to it. — Mustafa, Phantom Landscaping & Design · (916) 776-3726
 ```
 
-Restart the dev server (`npm run dev`) and submit a test from the site.
-
-> ⚠️ **Important for the TEXT to arrive:** carrier gateways (like T-Mobile)
-> block email from unverified senders. With the default
-> `onboarding@resend.dev` sender, the **email to your inbox will work**, but the
-> **text may not**. To make the text reliable, do step 3.
-
-### 3. Verify a domain so the text reliably lands (recommended)
-
-1. In Resend: **Domains → Add Domain** (use a domain you own, e.g.
-   `phantomlandscaping.com`).
-2. Add the DNS records Resend shows you (at your domain registrar). Resend marks
-   it **Verified** once they propagate.
-3. Set the sender in `.env.local` to that domain:
-   ```
-   FROM_EMAIL="Phantom Leads <leads@phantomlandscaping.com>"
-   ```
-
-Don't have a domain yet? The **email notification works immediately** without
-this — you can add the domain later to turn on reliable texting.
-
-### 4. Turn it on in production (Vercel)
-
-When the site is deployed, add the same variables in
-**Vercel → your project → Settings → Environment Variables**, then redeploy.
-(`.env.local` is only for your computer and is never uploaded.)
+You read it, tweak anything you want, and send. The reply auto-fills the
+customer's name and the project they picked.
 
 ---
 
-## Other carriers
+## Notes
 
-If you ever switch carriers, just change `SMS_GATEWAY_DOMAIN`:
-
-| Carrier   | Gateway domain      |
-| --------- | ------------------- |
-| T-Mobile  | `tmomail.net`       |
-| AT&T      | `txt.att.net`       |
-| Verizon   | `vtext.com`         |
-| Sprint    | `messaging.sprintpcs.com` |
-
----
-
-## Good to know
-
-- The form **never breaks**: if the keys aren't set, the visitor still gets a
-  success message and the lead is logged on the server.
-- The customer **never sees** any delivery errors — those are logged for you.
-- Want it to go to more than one phone/email? Tell me and I'll add it.
+- For leads to come in at all, the site has to be **live on the internet**
+  (deployed to Vercel). On Vercel, add the same `NEXT_PUBLIC_WEB3FORMS_KEY` under
+  Settings → Environment Variables.
+- Until the key is set, the form still shows "Request received" but nothing is
+  sent (the lead is just logged) — so it's never broken, it just isn't wired to
+  your inbox yet.
+- Want real **SMS texts** too (not just email) later? That's a bigger setup
+  (texting service + a website domain). Just ask and I'll add it.

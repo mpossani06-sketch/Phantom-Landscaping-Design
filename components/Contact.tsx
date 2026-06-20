@@ -5,6 +5,19 @@ import { contact, projectTypes } from "@/lib/data";
 import { Reveal } from "@/components/ui/Reveal";
 import { PhoneIcon, MailIcon, PinIcon, CheckIcon } from "@/components/ui/icons";
 
+// Web3Forms access key (https://web3forms.com). This is a PUBLIC key by design
+// — it's safe to commit; abuse is prevented by the allowed-domain setting in
+// the Web3Forms dashboard, not by keeping the key secret.
+const WEB3FORMS_KEY = "4edb0bb8-2872-4ce0-a588-1adc5d49243b";
+
+// A polished, ready-to-send reply drafted for every lead, so you never stare
+// at a blank text box. Merges the customer's first name + project type.
+function suggestedReply(d: Record<string, FormDataEntryValue>) {
+  const first = String(d.name || "").trim().split(/\s+/)[0] || "there";
+  const proj = d.projectType ? String(d.projectType).toLowerCase() : "project";
+  return `Hi ${first}, thanks so much for reaching out to Phantom Landscaping and Design — I really appreciate it! I'd love to help with your ${proj}. The best next step is a quick, free on-site visit so I can take exact measurements and get you a precise quote. What days or times work best for you this week or next? Looking forward to it. — Mustafa, Phantom Landscaping & Design · ${contact.phone}`;
+}
+
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -19,16 +32,31 @@ export function Contact() {
     const data = Object.fromEntries(new FormData(form));
 
     try {
-      // Posts to app/api/contact/route.ts, which emails + texts the new lead.
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.error || "Something went wrong. Please try again.");
+      if (!WEB3FORMS_KEY) {
+        // Key not added yet — accept the lead so the form is never broken.
+        console.warn("[contact] NEXT_PUBLIC_WEB3FORMS_KEY not set — lead not sent:", data);
+      } else {
+        // Web3Forms emails the lead (plus the drafted reply) to the owner.
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New lead: ${data.name || "Website"}${data.projectType ? " — " + data.projectType : ""}`,
+            from_name: "Phantom Website",
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            project_type: data.projectType,
+            message: data.message,
+            suggested_reply: suggestedReply(data),
+            botcheck: "",
+          }),
+        });
+        const json = await res.json().catch(() => null);
+        if (!json?.success) {
+          throw new Error(json?.message || "Couldn't send right now. Please call or text us.");
+        }
       }
 
       form.reset();
