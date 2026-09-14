@@ -1,16 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    // Placeholder photos are served from Unsplash. When you swap in your own
-    // Higgsfield / real project photos, drop them in /public/images and point
-    // next/image at the local path instead — then you can remove this block.
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
+  // This site is image-light by design — the UI is built from inline SVG icons,
+  // type, and CSS, so there are no remote image hosts to allow-list. If you add
+  // real product photography later, configure `images.remotePatterns` here.
 };
 
 export default nextConfig;

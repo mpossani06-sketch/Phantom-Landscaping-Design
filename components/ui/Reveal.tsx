@@ -10,7 +10,7 @@ type RevealProps = {
   /** Distance to travel on the Y axis */
   y?: number;
   className?: string;
-  as?: "div" | "section" | "li" | "article" | "span";
+  as?: "div" | "section" | "li" | "article" | "span" | "figure";
 };
 
 /**

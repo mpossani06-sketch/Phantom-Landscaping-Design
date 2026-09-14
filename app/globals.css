@@ -14,13 +14,13 @@
   }
 
   body {
-    /* Clean, premium light base */
-    @apply bg-white text-charcoal font-body antialiased;
+    /* Clean, industrial light base */
+    @apply bg-concrete text-ink font-body antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    @apply bg-turf text-bone;
+    @apply bg-steel text-white;
   }
 
   /* Tight display headings by default */
@@ -38,12 +38,21 @@
 
   /* Section eyebrow / kicker label */
   .kicker {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-turf;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-steel;
   }
 
   .kicker::before {
     content: "";
-    @apply h-px w-8 bg-turf;
+    @apply h-px w-8 bg-steel;
+  }
+
+  /* Kicker tuned for dark surfaces */
+  .kicker-dark {
+    @apply text-safety-light;
+  }
+
+  .kicker-dark::before {
+    @apply bg-safety;
   }
 
   /* Big section heading helper */
@@ -53,36 +62,54 @@
 
   /* Elevated light card */
   .card-light {
-    @apply rounded-3xl border border-charcoal/10 bg-white transition-all duration-300;
+    @apply rounded-3xl border border-ink/10 bg-white transition-all duration-300;
   }
 
   /* Primary pill button */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wide transition-all duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-turf;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wide transition-all duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-steel;
   }
 
   .btn-primary {
-    @apply btn bg-turf text-bone hover:bg-turf-dark hover:-translate-y-0.5 hover:shadow-xl hover:shadow-turf/25;
+    @apply btn bg-steel text-white hover:bg-steel-dark hover:-translate-y-0.5 hover:shadow-xl hover:shadow-steel/25;
+  }
+
+  .btn-safety {
+    @apply btn bg-safety text-ink hover:bg-safety-dark hover:text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-safety/30;
   }
 
   .btn-light {
-    @apply btn bg-white text-charcoal ring-1 ring-charcoal/10 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10;
+    @apply btn bg-white text-ink ring-1 ring-ink/10 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10;
   }
 
   .btn-outline {
-    @apply btn border border-charcoal/25 bg-transparent text-charcoal hover:border-charcoal hover:bg-charcoal/5 hover:-translate-y-0.5;
+    @apply btn border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink/5 hover:-translate-y-0.5;
   }
 
   .btn-dark {
-    @apply btn bg-charcoal text-bone hover:bg-charcoal-700 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20;
+    @apply btn bg-ink text-white hover:bg-ink-700 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20;
+  }
+
+  /* Ghost button for dark surfaces */
+  .btn-ghost {
+    @apply btn border border-white/40 bg-transparent text-white hover:bg-white/10 hover:-translate-y-0.5;
   }
 }
 
 @layer utilities {
-  /* Subtle concrete grain overlay — drop onto dark sections */
+  /* Subtle grain overlay — drop onto dark sections */
   .texture-grain::after {
     content: "";
     @apply pointer-events-none absolute inset-0 bg-grain opacity-[0.05] mix-blend-overlay;
+  }
+
+  /* Blueprint grid — steel-blue lines on ink; used behind dark heroes */
+  .blueprint {
+    background-color: #0a0d11;
+    background-image:
+      linear-gradient(rgba(46, 130, 196, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46, 130, 196, 0.09) 1px, transparent 1px);
+    background-size: 30px 30px;
   }
 
   .text-balance {
@@ -91,6 +118,6 @@
 
   /* Hairline separator between stacked light sections */
   .edge-top {
-    @apply border-t border-charcoal/10;
+    @apply border-t border-ink/10;
   }
 }

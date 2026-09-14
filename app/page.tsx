@@ -1,11 +1,12 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Configurator } from "@/components/Configurator";
-import { Work } from "@/components/Work";
-import { WhyPhantom } from "@/components/WhyPhantom";
+import { Marquee } from "@/components/Marquee";
+import { Capabilities } from "@/components/Capabilities";
+import { CategoryGrid } from "@/components/CategoryGrid";
+import { WhyUs } from "@/components/WhyUs";
+import { OrderProcess } from "@/components/OrderProcess";
 import { Testimonials } from "@/components/Testimonials";
 import { CTABand } from "@/components/CTABand";
-import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -14,12 +15,25 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Configurator />
-        <Work />
-        <WhyPhantom />
+        <Marquee />
+        <Capabilities />
+        <CategoryGrid
+          kicker="What We Stock"
+          title={
+            <>
+              Twelve categories,
+              <span className="block text-steel">one supply house.</span>
+            </>
+          }
+          intro="From the pipe in the ground to the trim on the wall — the materials a commercial job runs through, stocked deep and priced for the trade."
+          limit={6}
+          showViewAll
+          tone="concrete"
+        />
+        <WhyUs />
+        <OrderProcess />
         <Testimonials />
         <CTABand />
-        <Contact />
       </main>
       <Footer />
     </>

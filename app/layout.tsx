@@ -29,53 +29,46 @@ const inter = Inter({
   display: "swap",
 });
 
-// SEO + OpenGraph. Swap siteUrl/handles for the real domain before launch.
-const siteUrl = "https://phantomlandscaping.com";
+// SEO + OpenGraph. Swap siteUrl for the real domain before launch.
+const siteUrl = "https://phantomsupplyco.com"; // TODO: real domain
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Phantom Landscaping and Design | Outdoor Transformations in California",
-    template: "%s | Phantom Landscaping and Design",
+      "Phantom Supply Co. | Commercial Plumbing & Construction Supply",
+    template: "%s | Phantom Supply Co.",
   },
   description:
-    "Custom concrete driveways, patios, walkways, and slabs — plus modern landscape design across Northern California. Built beautiful. Built to last.",
+    "Commercial plumbing and construction materials supplier. Pipe, fittings, valves, water heaters, fixtures, and more — trade pricing, deep local stock, and on-time job-site delivery.",
   keywords: [
-    "concrete driveways",
-    "custom patios",
-    "concrete walkways",
-    "concrete slabs",
-    "concrete contractor Northern California",
-    "Northern California concrete",
-    "landscape design Northern California",
-    "backyard transformation",
-    "Phantom Landscaping",
+    "plumbing supply",
+    "construction supply",
+    "wholesale plumbing materials",
+    "pipe fittings valves",
+    "commercial plumbing supplier",
+    "contractor supply house",
+    "job-site delivery",
+    "will-call plumbing supply",
+    "Northern California plumbing supply",
   ],
-  authors: [{ name: "Phantom Landscaping and Design" }],
+  authors: [{ name: "Phantom Supply Co." }],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Phantom Landscaping and Design",
-    title: "Phantom Landscaping and Design | Concrete & Outdoor Design",
+    siteName: "Phantom Supply Co.",
+    title: "Phantom Supply Co. | Commercial Plumbing & Construction Supply",
     description:
-      "Custom concrete driveways, patios, walkways, and slabs — plus modern landscape design across California. We don't just pour concrete, we craft outdoor spaces.",
-    images: [
-      {
-        // Swap for a real branded OG image (1200x630) in /public
-        url: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&h=630&q=80",
-        width: 1200,
-        height: 630,
-        alt: "A finished modern backyard with artificial turf and concrete hardscape",
-      },
-    ],
+      "Your crew shows up — so does the material. Trade pricing, deep local inventory, and on-time job-site delivery for commercial contractors.",
+    // TODO: add a real branded OG image (1200x630) at /public/og.png and
+    // reference it here before launch.
   },
   twitter: {
     card: "summary_large_image",
-    title: "Phantom Landscaping and Design",
+    title: "Phantom Supply Co.",
     description:
-      "Artificial turf, concrete hardscapes, and modern landscape design across California.",
+      "Commercial plumbing & construction materials — trade pricing, deep stock, on-time delivery.",
   },
   robots: { index: true, follow: true },
 };
