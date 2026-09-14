@@ -1,85 +1,76 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { brand } from "@/lib/data";
+import { categories, contact } from "@/lib/data";
+import { CheckIcon, ArrowIcon } from "@/components/ui/icons";
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
-
-const item = (reduce: boolean | null) => ({
-  hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const } },
-});
+const tel = contact.phone.replace(/[^0-9]/g, "");
+const trust = ["Same-day on stock items", "Job-site delivery", "Contractor accounts"];
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  const quick = categories.slice(0, 8);
 
   return (
-    <section className="blueprint texture-grain relative overflow-hidden pt-36 pb-20 text-white sm:pt-44 sm:pb-28">
-      {/* depth washes */}
-      <div className="pointer-events-none absolute -top-24 right-0 h-[30rem] w-[30rem] rounded-full bg-steel/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-20 h-[26rem] w-[26rem] rounded-full bg-safety/10 blur-3xl" />
+    <section className="border-b border-line bg-white">
+      <div className="container-px grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-2">
+        {/* Left: message */}
+        <div>
+          <span className="eyebrow">Commercial Plumbing &amp; Construction Supply</span>
+          <h1 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl">
+            The material your crew needs, ready when they are.
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/60">
+            Pipe, fittings, valves, water heaters, fixtures and more — trade
+            pricing, deep local inventory, and on-time job-site delivery across
+            Northern California.
+          </p>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="container-px relative"
-      >
-        <motion.span variants={item(reduce)} className="kicker kicker-dark mb-6">
-          Commercial Plumbing &amp; Construction Supply
-        </motion.span>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link href="/materials" className="btn-primary">
+              Browse Materials
+            </Link>
+            <Link href="/contact" className="btn-secondary">
+              Request a Quote
+            </Link>
+            <a href={`tel:${tel}`} className="px-2 text-sm font-medium text-ink/70">
+              or call <span className="font-semibold text-ink">{contact.phone}</span>
+            </a>
+          </div>
 
-        <motion.h1
-          variants={item(reduce)}
-          className="max-w-4xl font-display text-5xl font-extrabold leading-[0.92] tracking-tight sm:text-7xl"
-        >
-          Your crew shows up.
-          <span className="block text-safety">So does the material.</span>
-        </motion.h1>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            {trust.map((t) => (
+              <li key={t} className="flex items-center gap-2 text-sm text-ink/70">
+                <CheckIcon className="h-4 w-4 text-brand" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <motion.p
-          variants={item(reduce)}
-          className="mt-7 max-w-xl text-lg text-white/65 sm:text-xl"
-        >
-          {brand.blurb}
-        </motion.p>
-
-        <motion.div
-          variants={item(reduce)}
-          className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
-        >
-          <Link href="/materials" className="btn-safety">
-            Browse Materials
-          </Link>
-          <Link href="/contact" className="btn-ghost">
-            Request a Quote
-          </Link>
-        </motion.div>
-
-        <motion.div
-          variants={item(reduce)}
-          className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-8"
-        >
-          {[
-            { stat: "12", label: "Material Categories" },
-            { stat: "Same-Day", label: "On Stock Items" },
-            { stat: "N. Cal", label: "Job-Site Delivery" },
-          ].map((s) => (
-            <div key={s.label}>
-              <div className="font-anton text-3xl leading-none text-white sm:text-4xl">
-                {s.stat}
-              </div>
-              <div className="mt-2 text-xs font-semibold uppercase tracking-widest text-white/45">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
-      </motion.div>
+        {/* Right: shop by category */}
+        <div className="card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-line bg-paper px-5 py-3.5">
+            <span className="text-sm font-semibold text-ink">Shop by category</span>
+            <Link href="/materials" className="text-sm font-medium text-brand hover:text-brand-dark">
+              View all
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2">
+            {quick.map((c, i) => (
+              <li key={c.slug} className={i % 2 === 0 ? "sm:border-r sm:border-line" : ""}>
+                <Link
+                  href={`/materials/${c.slug}`}
+                  className="group flex items-center justify-between gap-3 border-b border-line px-5 py-3.5 transition-colors hover:bg-paper"
+                >
+                  <span className="flex items-center gap-3">
+                    <c.icon className="h-5 w-5 text-brand" />
+                    <span className="text-sm font-medium text-ink">{c.name}</span>
+                  </span>
+                  <ArrowIcon className="h-4 w-4 text-ink/25 transition-colors group-hover:text-brand" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

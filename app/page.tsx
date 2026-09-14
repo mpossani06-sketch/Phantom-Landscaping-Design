@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
 import { Capabilities } from "@/components/Capabilities";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { WhyUs } from "@/components/WhyUs";
@@ -15,20 +14,14 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
         <Capabilities />
         <CategoryGrid
-          kicker="What We Stock"
-          title={
-            <>
-              Twelve categories,
-              <span className="block text-steel">one supply house.</span>
-            </>
-          }
+          eyebrow="What we stock"
+          title="Twelve categories, one supply house"
           intro="From the pipe in the ground to the trim on the wall — the materials a commercial job runs through, stocked deep and priced for the trade."
           limit={6}
           showViewAll
-          tone="concrete"
+          tone="paper"
         />
         <WhyUs />
         <OrderProcess />

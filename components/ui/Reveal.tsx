@@ -5,39 +5,26 @@ import type { ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
-  /** Stagger delay in seconds */
   delay?: number;
-  /** Distance to travel on the Y axis */
-  y?: number;
   className?: string;
   as?: "div" | "section" | "li" | "article" | "span" | "figure";
 };
 
 /**
- * Scroll-triggered fade/slide-up wrapper used across sections.
- * Respects prefers-reduced-motion (renders static, no transform).
+ * Understated scroll-in: a short, small fade. Deliberately subtle so the site
+ * reads as a solid, static supplier page — not an animated landing page.
  */
-export function Reveal({
-  children,
-  delay = 0,
-  y = 28,
-  className,
-  as = "div",
-}: RevealProps) {
+export function Reveal({ children, delay = 0, className, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
   const MotionTag = motion[as];
 
   return (
     <MotionTag
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: 0.7,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay, ease: "easeOut" }}
     >
       {children}
     </MotionTag>

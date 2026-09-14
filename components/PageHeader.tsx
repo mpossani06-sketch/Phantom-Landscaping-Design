@@ -3,7 +3,7 @@ import Link from "next/link";
 type Crumb = { label: string; href?: string };
 
 type PageHeaderProps = {
-  kicker?: string;
+  eyebrow?: string;
   title: React.ReactNode;
   description?: string;
   crumbs?: Crumb[];
@@ -11,45 +11,43 @@ type PageHeaderProps = {
 };
 
 /**
- * Dark blueprint header used at the top of every subpage. Keeps the fixed
- * navbar readable (light text over a dark ground) across the whole site.
+ * Light page header used at the top of subpages: breadcrumb + title on a pale
+ * band with a bottom hairline.
  */
-export function PageHeader({ kicker, title, description, crumbs, children }: PageHeaderProps) {
+export function PageHeader({ eyebrow, title, description, crumbs, children }: PageHeaderProps) {
   return (
-    <header className="blueprint texture-grain relative overflow-hidden pt-36 pb-16 text-white sm:pt-44 sm:pb-20">
-      <div className="pointer-events-none absolute -top-24 right-0 h-[26rem] w-[26rem] rounded-full bg-steel/20 blur-3xl" />
-
-      <div className="container-px relative">
+    <header className="border-b border-line bg-paper">
+      <div className="container-px py-12 sm:py-16">
         {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/45">
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-ink/45">
               {crumbs.map((c, i) => (
                 <li key={i} className="flex items-center gap-2">
                   {c.href ? (
-                    <Link href={c.href} className="transition-colors hover:text-safety-light">
+                    <Link href={c.href} className="transition-colors hover:text-brand">
                       {c.label}
                     </Link>
                   ) : (
-                    <span className="text-white/70">{c.label}</span>
+                    <span className="text-ink/70">{c.label}</span>
                   )}
-                  {i < crumbs.length - 1 && <span aria-hidden="true">/</span>}
+                  {i < crumbs.length - 1 && <span className="text-ink/25" aria-hidden="true">/</span>}
                 </li>
               ))}
             </ol>
           </nav>
         )}
 
-        {kicker && <span className="kicker kicker-dark mb-5">{kicker}</span>}
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
 
-        <h1 className="max-w-4xl font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
+        <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-6 max-w-2xl text-lg text-white/65">{description}</p>
+          <p className="mt-4 max-w-2xl text-lg text-ink/60">{description}</p>
         )}
 
-        {children && <div className="mt-8">{children}</div>}
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </header>
   );

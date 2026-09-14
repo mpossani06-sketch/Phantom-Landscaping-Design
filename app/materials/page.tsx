@@ -17,26 +17,12 @@ export default function MaterialsPage() {
       <Navbar />
       <main>
         <PageHeader
-          kicker="The Catalog"
-          title={
-            <>
-              Everything the job
-              <span className="block text-safety">runs through.</span>
-            </>
-          }
-          description="Twelve categories of plumbing and construction material, stocked deep and priced for the trade. Pick a category for the lines we carry, then send a list for a same-day quote."
+          eyebrow="Catalog"
+          title="Everything the job runs through"
+          description="Twelve categories of plumbing and construction material, stocked deep and priced for the trade. Pick a category for the product lines we carry, then send a list for a same-day quote."
           crumbs={[{ label: "Home", href: "/" }, { label: "Materials" }]}
         />
-        <CategoryGrid
-          kicker="All Categories"
-          title={
-            <>
-              Pick a category to
-              <span className="block text-steel">see the lines.</span>
-            </>
-          }
-          tone="concrete"
-        />
+        <CategoryGrid eyebrow="All categories" title="Browse by category" tone="paper" />
         <CTABand />
       </main>
       <Footer />

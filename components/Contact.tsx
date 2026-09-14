@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { contact, categoryOptions, brand } from "@/lib/data";
-import { Reveal } from "@/components/ui/Reveal";
 import { PhoneIcon, MailIcon, PinIcon, ClockIcon, CheckIcon } from "@/components/ui/icons";
 
 // Web3Forms access key (https://web3forms.com). This is a PUBLIC key by design —
@@ -11,8 +10,6 @@ import { PhoneIcon, MailIcon, PinIcon, ClockIcon, CheckIcon } from "@/components
 // TODO: replace with the key for the Phantom Supply Co. account + domain.
 const WEB3FORMS_KEY = "4edb0bb8-2872-4ce0-a588-1adc5d49243b";
 
-// A ready-to-send reply drafted for every quote request, so whoever works the
-// counter never stares at a blank box. Merges the contact's first name + need.
 function suggestedReply(d: Record<string, FormDataEntryValue>) {
   const first = String(d.name || "").trim().split(/\s+/)[0] || "there";
   const cat = d.category ? String(d.category).toLowerCase() : "your order";
@@ -73,172 +70,146 @@ export function Contact({ defaultCategory = "" }: { defaultCategory?: string }) 
   }
 
   const inputClass =
-    "w-full rounded-xl border border-ink/15 bg-white px-4 py-3.5 text-ink placeholder:text-ink/40 transition-colors focus:border-steel focus:outline-none focus:ring-2 focus:ring-steel/25";
+    "w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-ink placeholder:text-ink/35 transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
+
+  const details = [
+    { icon: PhoneIcon, label: "Counter — call or text", value: contact.phone, href: `tel:${contact.phone.replace(/[^0-9]/g, "")}` },
+    { icon: MailIcon, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+    {
+      icon: PinIcon,
+      label: "Will-call counter",
+      value: `${contact.address.line1}, ${contact.address.city}, ${contact.address.state} ${contact.address.zip}`,
+    },
+  ];
 
   return (
-    <section id="contact" className="bg-concrete py-24 sm:py-28">
-      <div className="container-px grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        {/* Left: pitch + counter details */}
-        <Reveal>
-          <span className="kicker mb-5">Request a Quote</span>
-          <h2 className="section-title text-ink sm:text-5xl">
-            Send the take-off.
-            <span className="block text-steel">We&apos;ll price it today.</span>
+    <section id="contact" className="bg-white">
+      <div className="container-px grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
+        {/* Left: details */}
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Send the take-off. We&apos;ll price it today.
           </h2>
-          <p className="mt-6 max-w-md text-lg text-ink/60">
+          <p className="mt-4 max-w-md text-lg text-ink/60">
             Give us a list, a spec section, or a photo of the fitting — however&apos;s
             fastest. You&apos;ll get itemized pricing and real availability back,
             not a runaround.
           </p>
 
-          <ul className="mt-10 space-y-5">
-            <li>
-              <a href={`tel:${contact.phone.replace(/[^0-9]/g, "")}`} className="group flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-steel/10 text-steel transition-colors group-hover:bg-steel group-hover:text-white">
-                  <PhoneIcon className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs font-semibold uppercase tracking-widest text-ink/45">
-                    Counter — call or text
+          <ul className="mt-8 space-y-4">
+            {details.map((d) => {
+              const inner = (
+                <>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+                    <d.icon className="h-5 w-5" />
                   </span>
-                  <span className="block text-lg font-bold text-ink">{contact.phone}</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${contact.email}`} className="group flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-steel/10 text-steel transition-colors group-hover:bg-steel group-hover:text-white">
-                  <MailIcon className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs font-semibold uppercase tracking-widest text-ink/45">
-                    Email
+                  <span>
+                    <span className="block text-xs font-medium uppercase tracking-wide text-ink/45">
+                      {d.label}
+                    </span>
+                    <span className="block font-semibold text-ink">{d.value}</span>
                   </span>
-                  <span className="block text-lg font-bold text-ink">{contact.email}</span>
-                </span>
-              </a>
-            </li>
-            <li className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-steel/10 text-steel">
-                <PinIcon className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="block text-xs font-semibold uppercase tracking-widest text-ink/45">
-                  Will-call counter
-                </span>
-                <span className="block text-lg font-bold text-ink">
-                  {contact.address.line1}, {contact.address.city}, {contact.address.state}{" "}
-                  {contact.address.zip}
-                </span>
-              </span>
-            </li>
-            <li className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-steel/10 text-steel">
+                </>
+              );
+              return (
+                <li key={d.label}>
+                  {d.href ? (
+                    <a href={d.href} className="flex items-center gap-3.5 hover:text-brand">
+                      {inner}
+                    </a>
+                  ) : (
+                    <span className="flex items-center gap-3.5">{inner}</span>
+                  )}
+                </li>
+              );
+            })}
+            <li className="flex items-center gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
                 <ClockIcon className="h-5 w-5" />
               </span>
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-widest text-ink/45">
+                <span className="block text-xs font-medium uppercase tracking-wide text-ink/45">
                   Counter hours
                 </span>
-                <span className="block text-sm font-semibold text-ink">
+                <span className="block text-sm font-medium text-ink">
                   {contact.hours.map((h) => `${h.days} ${h.time}`).join(" · ")}
                 </span>
               </span>
             </li>
           </ul>
-        </Reveal>
+        </div>
 
         {/* Right: form */}
-        <Reveal delay={0.1}>
-          <div className="rounded-[2rem] border border-ink/10 bg-white p-7 shadow-xl shadow-black/5 sm:p-9">
-            {submitted ? (
-              <div className="flex min-h-[460px] flex-col items-center justify-center text-center">
-                <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-steel text-white">
-                  <CheckIcon className="h-8 w-8" />
-                </span>
-                <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-ink">
-                  Request received
-                </h3>
-                <p className="mt-3 max-w-sm text-ink/60">
-                  Thanks — we&apos;ll come back with pricing and availability, usually
-                  the same business day. For a hot job, call the counter and we&apos;ll
-                  jump on it.
-                </p>
-                <button type="button" onClick={() => setSubmitted(false)} className="btn-dark mt-8">
-                  Send another
-                </button>
+        <div className="card p-6 sm:p-8">
+          {submitted ? (
+            <div className="flex min-h-[440px] flex-col items-center justify-center text-center">
+              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white">
+                <CheckIcon className="h-7 w-7" />
+              </span>
+              <h3 className="text-xl font-bold text-ink">Request received</h3>
+              <p className="mt-3 max-w-sm text-ink/60">
+                Thanks — we&apos;ll come back with pricing and availability, usually
+                the same business day. For a hot job, call the counter and we&apos;ll
+                jump on it.
+              </p>
+              <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary mt-6">
+                Send another
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink">Name</label>
+                  <input id="name" name="name" type="text" required placeholder="Jordan Rivera" className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="company" className="mb-1.5 block text-sm font-medium text-ink">Company</label>
+                  <input id="company" name="company" type="text" placeholder="Rivera Mechanical" className={inputClass} />
+                </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="name" className="mb-2 block text-sm font-semibold text-ink">
-                      Name
-                    </label>
-                    <input id="name" name="name" type="text" required placeholder="Jordan Rivera" className={inputClass} />
-                  </div>
-                  <div>
-                    <label htmlFor="company" className="mb-2 block text-sm font-semibold text-ink">
-                      Company
-                    </label>
-                    <input id="company" name="company" type="text" placeholder="Rivera Mechanical" className={inputClass} />
-                  </div>
-                </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-ink">
-                      Phone
-                    </label>
-                    <input id="phone" name="phone" type="tel" placeholder="(916) 555-0123" className={inputClass} />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="mb-2 block text-sm font-semibold text-ink">
-                      Email
-                    </label>
-                    <input id="email" name="email" type="email" required placeholder="jordan@company.com" className={inputClass} />
-                  </div>
-                </div>
-
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="category" className="mb-2 block text-sm font-semibold text-ink">
-                    What do you need?
-                  </label>
-                  <select id="category" name="category" required defaultValue={defaultCategory} className={inputClass}>
-                    <option value="" disabled>
-                      Select a category…
-                    </option>
-                    {categoryOptions.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
+                  <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-ink">Phone</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(916) 555-0123" className={inputClass} />
                 </div>
-
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-sm font-semibold text-ink">
-                    Your list / details
-                  </label>
-                  <textarea id="message" name="message" rows={4} placeholder="Paste a take-off, list sizes and quantities, or describe the job and timeline…" className={`${inputClass} resize-none`} />
+                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">Email</label>
+                  <input id="email" name="email" type="email" required placeholder="jordan@company.com" className={inputClass} />
                 </div>
+              </div>
 
-                {error && (
-                  <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-600">
-                    {error}
-                  </p>
-                )}
+              <div>
+                <label htmlFor="category" className="mb-1.5 block text-sm font-medium text-ink">What do you need?</label>
+                <select id="category" name="category" required defaultValue={defaultCategory} className={inputClass}>
+                  <option value="" disabled>Select a category…</option>
+                  {categoryOptions.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
 
-                <button type="submit" disabled={submitting} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70">
-                  {submitting ? "Sending…" : "Send Quote Request"}
-                </button>
-                <p className="text-center text-xs text-ink/45">
-                  Contractor accounts welcome. We typically reply the same business day.
+              <div>
+                <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-ink">Your list / details</label>
+                <textarea id="message" name="message" rows={4} placeholder="Paste a take-off, list sizes and quantities, or describe the job and timeline…" className={`${inputClass} resize-none`} />
+              </div>
+
+              {error && (
+                <p className="rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-600">
+                  {error}
                 </p>
-              </form>
-            )}
-          </div>
-        </Reveal>
+              )}
+
+              <button type="submit" disabled={submitting} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70">
+                {submitting ? "Sending…" : "Send Quote Request"}
+              </button>
+              <p className="text-center text-xs text-ink/45">
+                Contractor accounts welcome. We typically reply the same business day.
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

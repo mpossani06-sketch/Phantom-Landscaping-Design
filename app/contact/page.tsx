@@ -16,7 +16,6 @@ export default function ContactPage({
 }: {
   searchParams: { category?: string };
 }) {
-  // Only prefill if the incoming category matches a real dropdown option.
   const requested = searchParams?.category;
   const defaultCategory =
     requested && categoryOptions.includes(requested) ? requested : "";
@@ -26,13 +25,8 @@ export default function ContactPage({
       <Navbar />
       <main>
         <PageHeader
-          kicker="Contact & Quote"
-          title={
-            <>
-              Let&apos;s get your job
-              <span className="block text-safety">supplied.</span>
-            </>
-          }
+          eyebrow="Contact & quote"
+          title="Let's get your job supplied"
           description="Counter open to contractors and the trade. Send a list for a same-day quote, or reach the counter directly — whatever's fastest for your crew."
           crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         />
