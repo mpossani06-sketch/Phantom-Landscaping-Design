@@ -1,9 +1,7 @@
-import Image from "next/image";
-
 type LogoProps = {
   /** Pixel size of the square badge mark */
   size?: number;
-  /** Show the "Phantom / Landscaping & Design" wordmark beside the badge */
+  /** Show the "Phantom Supply Co." wordmark beside the badge */
   showWordmark?: boolean;
   /** "dark" tints the wordmark for dark backgrounds (e.g. footer) */
   tone?: "light" | "dark";
@@ -11,38 +9,34 @@ type LogoProps = {
 };
 
 /**
- * Brand lockup — the logo badge (public/logo.png) plus an optional wordmark.
- * The badge has a dark background baked in, so it's cropped into a rounded
- * chip with a subtle ring to read as an intentional mark on any surface.
+ * Brand lockup — a simple monogram badge plus wordmark. One color, no image
+ * dependency. Swap the glyph or color here to rebrand.
  */
 export function Logo({
-  size = 46,
+  size = 38,
   showWordmark = true,
   tone = "light",
   className = "",
 }: LogoProps) {
-  const wordmark = tone === "dark" ? "text-bone" : "text-charcoal";
+  const wordColor = tone === "dark" ? "text-white" : "text-ink";
+  const subColor = tone === "dark" ? "text-white/50" : "text-ink/50";
 
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
-      <span className="inline-flex shrink-0 overflow-hidden rounded-xl ring-1 ring-black/10 shadow-md shadow-black/20">
-        <Image
-          src="/logo.png"
-          alt="Phantom Landscaping and Design logo"
-          width={size}
-          height={size}
-          className="object-cover"
-          priority
-        />
+    <span className={`flex items-center gap-2.5 ${className}`}>
+      <span
+        className="inline-flex shrink-0 items-center justify-center rounded-md bg-brand font-bold text-white"
+        style={{ width: size, height: size, fontSize: size * 0.52 }}
+      >
+        P
       </span>
 
       {showWordmark && (
         <span className="leading-none">
-          <span className={`block font-display text-lg font-extrabold uppercase tracking-tight ${wordmark}`}>
-            Phantom
+          <span className={`block text-[15px] font-bold tracking-tight ${wordColor}`}>
+            Phantom Supply Co.
           </span>
-          <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.28em] text-turf">
-            Landscaping &amp; Design
+          <span className={`mt-1 block text-[10px] font-medium uppercase tracking-[0.14em] ${subColor}`}>
+            Plumbing &amp; Construction Supply
           </span>
         </span>
       )}

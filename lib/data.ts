@@ -1,73 +1,331 @@
 import type { ComponentType, SVGProps } from "react";
 import {
-  DrivewayIcon,
-  PatioIcon,
-  WalkwayIcon,
-  SlabIcon,
-  BackyardIcon,
-  DesignIcon,
+  PipeIcon,
+  FittingIcon,
+  ValveIcon,
+  WaterHeaterIcon,
+  FaucetIcon,
+  DrainIcon,
+  HangerIcon,
+  GasIcon,
+  ToolsIcon,
+  SprinklerIcon,
+  HydrantIcon,
+  InsulationIcon,
+  TruckIcon,
+  CounterIcon,
+  AccountIcon,
+  DocIcon,
+  ClockIcon,
+  ShieldIcon,
 } from "@/components/ui/icons";
 
 /**
- * Single source of truth for page COPY (text).
- * Photos live in lib/images.ts. Swap wording here without touching components.
+ * ─────────────────────────────────────────────────────────────────────────
+ *  SINGLE SOURCE OF TRUTH FOR SITE COPY.
+ *  Edit wording, categories, and contact details here — components read from
+ *  this file so you never have to touch the layout to rebrand or reprice.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 
-export type Service = {
-  title: string;
-  benefit: string;
+export const brand = {
+  name: "Phantom Supply Co.",
+  short: "Phantom",
+  legal: "Phantom Supply Co.",
+  tagline: "Built for the trade.",
+  blurb:
+    "A commercial plumbing and construction materials supplier. Deep local inventory, trade pricing, and on-time job-site delivery — so your crew is never waiting on parts.",
+};
+
+/**
+ * Product categories — the catalog backbone. Each becomes a card on the
+ * Materials page and its own detail page at /materials/[slug].
+ * `items` are the product lines shown on the detail page.
+ */
+export type Category = {
+  slug: string;
+  name: string;
+  tagline: string;
+  blurb: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
+  items: string[];
   featured?: boolean;
 };
 
-// Concrete-led. Driveways + patios are the money-makers (featured).
-export const services: Service[] = [
+export const categories: Category[] = [
   {
-    title: "Concrete Driveways",
-    benefit:
-      "A first impression poured to perfection — and built to outlast the decades.",
-    icon: DrivewayIcon,
+    slug: "pipe",
+    name: "Pipe & Tube",
+    tagline: "Water, gas, and DWV in every diameter.",
+    blurb:
+      "Full lengths and cut-to-order runs across the materials your job calls out — pressure, drain-waste-vent, and process. Stocked deep so a multi-story rough-in never stalls on a back-ordered size.",
+    icon: PipeIcon,
     featured: true,
+    items: [
+      "PVC & CPVC (Sch 40 / Sch 80)",
+      "Copper — Type L, M & K",
+      "PEX-A and PEX-B",
+      "Black iron & galvanized steel",
+      "ABS & cast-iron no-hub (DWV)",
+      "Stainless & process tube",
+    ],
   },
   {
-    title: "Custom Patios",
-    benefit:
-      "Outdoor living rooms in stamped, broom, or smooth-finish concrete.",
-    icon: PatioIcon,
+    slug: "fittings",
+    name: "Fittings & Connectors",
+    tagline: "The joint that ties the run together.",
+    blurb:
+      "Elbows, tees, couplings, unions, and transitions to match every pipe we carry. Solvent-weld, sweat, press, crimp, and threaded — pulled by the box or the each.",
+    icon: FittingIcon,
     featured: true,
+    items: [
+      "PVC / CPVC solvent-weld fittings",
+      "Copper sweat & press fittings",
+      "PEX crimp & expansion fittings",
+      "Brass compression & flare",
+      "No-hub couplings, bands & clamps",
+      "Dielectric & transition fittings",
+    ],
   },
   {
-    title: "Walkways & Pathways",
-    benefit: "Clean, durable paths that tie your whole property together.",
-    icon: WalkwayIcon,
+    slug: "valves-backflow",
+    name: "Valves & Backflow",
+    tagline: "Control, isolate, and protect the system.",
+    blurb:
+      "Shutoff, control, and safety valves for potable, process, and fire-service lines — plus code-compliant backflow assemblies for commercial water service.",
+    icon: ValveIcon,
+    items: [
+      "Ball, gate & globe valves",
+      "Check & swing valves",
+      "Pressure-reducing valves (PRV)",
+      "Backflow preventers (RPZ / DCVA)",
+      "Angle stops & straight stops",
+      "Mixing & tempering valves",
+    ],
   },
   {
-    title: "Concrete Slabs & Pads",
-    benefit: "Level, lasting foundations for patios, sheds, RVs, and more.",
-    icon: SlabIcon,
+    slug: "water-heaters",
+    name: "Water Heaters",
+    tagline: "Residential to high-demand commercial.",
+    blurb:
+      "Tank, tankless, and commercial heating with the expansion tanks, pumps, and venting to complete the install. Sized for single-family through multi-unit and light commercial.",
+    icon: WaterHeaterIcon,
+    featured: true,
+    items: [
+      "Gas & electric tank heaters",
+      "Tankless (gas & electric)",
+      "Commercial & high-capacity",
+      "Thermal expansion tanks",
+      "Recirculation pumps",
+      "Venting & connector kits",
+    ],
   },
   {
-    title: "Backyard Transformations",
-    benefit: "Concrete, turf, and design combined into one cohesive space.",
-    icon: BackyardIcon,
+    slug: "fixtures-faucets",
+    name: "Fixtures & Faucets",
+    tagline: "Finish-out for kitchens, baths & commercial.",
+    blurb:
+      "Everything the finish plumber sets — from residential trim to commercial and ADA-compliant fixtures — with the supplies, stops, and connectors to hang them.",
+    icon: FaucetIcon,
+    items: [
+      "Kitchen & lavatory faucets",
+      "Toilets, urinals & flush valves",
+      "Sinks & lavatories",
+      "Tubs, showers & valves",
+      "Commercial & ADA fixtures",
+      "Drinking fountains & bottle fillers",
+    ],
   },
   {
-    title: "Landscape Design",
-    benefit: "A modern, cohesive plan for your entire outdoor space.",
-    icon: DesignIcon,
+    slug: "drainage-dwv",
+    name: "Drainage & DWV",
+    tagline: "Where the water goes when it's done.",
+    blurb:
+      "Drains, traps, cleanouts, and interceptors for floors, roofs, and site drainage — cast iron, PVC, and stainless to match the spec and the load.",
+    icon: DrainIcon,
+    items: [
+      "Floor drains & floor sinks",
+      "Cleanouts & access covers",
+      "P-traps & trap primers",
+      "Roof, area & trench drains",
+      "Grease & oil interceptors",
+      "Backwater valves",
+    ],
+  },
+  {
+    slug: "pipe-support",
+    name: "Pipe Support & Hangers",
+    tagline: "Keep the run where the plans put it.",
+    blurb:
+      "Hangers, strut, clamps, and seismic bracing to carry pipe to code — with the rod, fasteners, and inserts to land it fast.",
+    icon: HangerIcon,
+    items: [
+      "Clevis & split-ring hangers",
+      "Strut, channel & fittings",
+      "Riser & extension clamps",
+      "Seismic bracing & restraints",
+      "Beam clamps & rod couplings",
+      "Pipe straps & cushion clamps",
+    ],
+  },
+  {
+    slug: "gas",
+    name: "Gas & CSST",
+    tagline: "Fuel-gas piping, valves & connectors.",
+    blurb:
+      "Black iron and flexible CSST systems with the valves, regulators, and connectors to finish appliance and rooftop gas runs safely.",
+    icon: GasIcon,
+    items: [
+      "Black gas pipe & pre-cut nipples",
+      "CSST tubing & fittings",
+      "Gas cocks & shutoff valves",
+      "Regulators & meters",
+      "Appliance flex connectors",
+      "Leak-detection & pipe-joint compound",
+    ],
+  },
+  {
+    slug: "tools-consumables",
+    name: "Tools & Consumables",
+    tagline: "The truck-stock that burns down first.",
+    blurb:
+      "Solder, cement, sealant, blades, and torches — the daily consumables and hand tools that keep a crew moving without a mid-day supply-house run.",
+    icon: ToolsIcon,
+    items: [
+      "Solder, flux & MAPP fuel",
+      "PVC primer & cement",
+      "Thread sealant & PTFE tape",
+      "Cutters, reamers & deburring tools",
+      "Torches & tips",
+      "Test plugs, gauges & abrasives",
+    ],
+  },
+  {
+    slug: "fire-protection",
+    name: "Fire Protection",
+    tagline: "Sprinkler pipe, fittings & devices.",
+    blurb:
+      "Grooved and threaded fire-sprinkler materials for commercial construction — pipe, couplings, heads, and riser trim to keep the fire contractor supplied.",
+    icon: SprinklerIcon,
+    items: [
+      "Sprinkler pipe (Sch 10 / Sch 40)",
+      "Grooved fittings & couplings",
+      "Sprinkler heads & escutcheons",
+      "Riser & alarm valves",
+      "Hangers, rods & restraints",
+      "Inspector's test & drain trim",
+    ],
+  },
+  {
+    slug: "water-works",
+    name: "Water Works & Underground",
+    tagline: "From the main to the meter.",
+    blurb:
+      "Utility and site materials for water service, sewer, and storm — the underground line between the street and the building.",
+    icon: HydrantIcon,
+    items: [
+      "Meters, boxes & setters",
+      "C900 & service tubing",
+      "Fire hydrants & valves",
+      "Tapping saddles & sleeves",
+      "Corp stops & curb stops",
+      "Fusion & mechanical joint fittings",
+    ],
+  },
+  {
+    slug: "insulation-firestop",
+    name: "Insulation & Firestop",
+    tagline: "Protect the pipe and the penetration.",
+    blurb:
+      "Pipe insulation, fitting covers, and firestop systems to hold rated assemblies and pass inspection.",
+    icon: InsulationIcon,
+    items: [
+      "Fiberglass & elastomeric insulation",
+      "Pre-formed fitting covers",
+      "Firestop sleeves & devices",
+      "Intumescent caulk & wrap",
+      "Pipe wrap & heat tape",
+      "Jacketing & tape",
+    ],
   },
 ];
 
-// Kept on as secondary options (incl. artificial turf) — shown as a strip.
-export const alsoOffering = [
-  "Artificial Turf",
-  "Paver Installation",
-  "Retaining Walls",
-  "Stamped Concrete",
-  "Outdoor Lighting",
-  "Drainage Solutions",
+/** How the counter serves contractors — shown on the home page. */
+export type Capability = {
+  title: string;
+  description: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+export const capabilities: Capability[] = [
+  {
+    title: "Job-Site Delivery",
+    description:
+      "Our trucks stage material where you need it — on the floor it's going on, not stacked at the gate. Scheduled drops and hot-shots when the schedule slips.",
+    icon: TruckIcon,
+  },
+  {
+    title: "Will-Call & Counter",
+    description:
+      "Call or send a list ahead and it's pulled and staged for a two-minute pickup. Counter techs who know the difference between what you asked for and what you need.",
+    icon: CounterIcon,
+  },
+  {
+    title: "Contractor Accounts",
+    description:
+      "Open terms, per-job billing, and pricing that reflects what you actually buy. One statement, clean POs, no surprises at month-end.",
+    icon: AccountIcon,
+  },
+  {
+    title: "Take-Offs & Submittals",
+    description:
+      "Send the plans or the spec section — we return a priced take-off and the submittal package your GC and engineer need to approve.",
+    icon: DocIcon,
+  },
+  {
+    title: "Deep Local Stock",
+    description:
+      "The everyday sizes and materials are on the shelf, not on a truck three states away. Same-day on stock items keeps the rough-in moving.",
+    icon: ClockIcon,
+  },
+  {
+    title: "Code-Right, Every Time",
+    description:
+      "We stock to the local code and the inspector's expectations. If a substitution is coming, you hear it from us before it's a red tag.",
+    icon: ShieldIcon,
+  },
 ];
 
+/** Why buy from Phantom — value props. */
+export type ValueProp = {
+  title: string;
+  description: string;
+};
+
+export const valueProps: ValueProp[] = [
+  {
+    title: "Trade pricing, honestly",
+    description:
+      "Contractor pricing that reflects your volume — quoted up front, held for the job, and the same at the counter as it was on the take-off.",
+  },
+  {
+    title: "Inventory that shows up",
+    description:
+      "We stock to real local demand, so the common sizes are here today. When something's long-lead, you know the date before you commit the crew.",
+  },
+  {
+    title: "On the schedule, on the site",
+    description:
+      "Delivery windows we actually hit, staged where the work is. A missed drop is a missed day for your crew — we treat it that way.",
+  },
+  {
+    title: "People who know the material",
+    description:
+      "Counter and outside staff who've been on the tools. Ask for the right fitting and you'll get it — plus the two you forgot.",
+  },
+];
+
+/** How ordering works — the process strip. */
 export type ProcessStep = {
   number: string;
   title: string;
@@ -77,111 +335,93 @@ export type ProcessStep = {
 export const processSteps: ProcessStep[] = [
   {
     number: "01",
-    title: "Consult",
+    title: "Send the list",
     description:
-      "We walk your space, learn how you want to live outdoors, and talk transparent numbers — no guesswork, no pressure.",
+      "Drop a take-off, a spec section, or a photo of the fitting. Phone, email, or the quote form — however's fastest for your crew.",
   },
   {
     number: "02",
-    title: "Design",
+    title: "We quote & confirm",
     description:
-      "You get a clear layout and finish plan so you can see the finished space before a single yard of concrete is poured.",
+      "You get itemized pricing and real availability — what's on the shelf, what ships today, and any long-lead we should order now.",
   },
   {
     number: "03",
-    title: "Build",
+    title: "Pick up or we deliver",
     description:
-      "Our crews handle demo, grading, forms, and the pour with clean job sites and craftsmanship you can stand on.",
+      "Grab it staged at will-call, or we run it to the job site on a scheduled drop. Your call, your window.",
   },
   {
     number: "04",
-    title: "Reveal",
+    title: "Reorder in seconds",
     description:
-      "We hand back a transformed space that's ready to enjoy from day one — and built to look this good for years.",
+      "On account, a reorder is a text away. We keep your job's history so the second floor buys as fast as the first.",
   },
 ];
 
+/** Contractor testimonials. */
 export type Testimonial = {
   quote: string;
   name: string;
-  city: string;
+  role: string;
 };
 
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Our cracked old driveway is now the nicest one on the block. The finish is flawless and they nailed every line.",
+      "They stage every delivery on the right floor and the count is always right. That's the whole game on a fast-track job — we stopped double-checking.",
     name: "Marcus D.",
-    city: "Northern California",
+    role: "Project Manager, mechanical GC",
   },
   {
     quote:
-      "Phantom designed and poured our whole backyard patio. Real plan, real price up front, and the crew left it spotless every day.",
+      "Sent a plan set Tuesday, had a priced take-off and submittals Wednesday. Their counter caught a valve spec my own guy missed.",
     name: "Priya R.",
-    city: "Northern California",
+    role: "Owner, commercial plumbing contractor",
   },
   {
     quote:
-      "We've had three neighbors ask who did our walkway and front concrete. Completely changed how the house looks from the street.",
-    name: "Tony & Sara L.",
-    city: "Northern California",
+      "One statement, clean POs per job, and pricing that doesn't move between the quote and the counter. Accounting actually likes them.",
+    name: "Tony L.",
+    role: "Estimator, multifamily developer",
   },
 ];
 
-export type ValueProp = {
-  title: string;
-  description: string;
-};
-
-export const valueProps: ValueProp[] = [
-  {
-    title: "Licensed & Insured-Ready",
-    description:
-      "Professional crews and processes built around proper licensing and insurance — so you're covered, start to finish.",
-  },
-  {
-    title: "Transparent Pricing",
-    description:
-      "Clear, itemized quotes before we pour. No surprise change orders, no vague estimates.",
-  },
-  {
-    title: "Built To Last",
-    description:
-      "Proper base prep, reinforcement, and finishing — concrete done right the first time, not redone in five years.",
-  },
-  {
-    title: "Northern California Local",
-    description:
-      "Building across Northern California — we know the soil, the climate, and the permits.",
-  },
+/** Category options for the quote-form dropdown. */
+export const categoryOptions = [
+  ...categories.map((c) => c.name),
+  "Multiple categories",
+  "Not sure — need help",
 ];
 
-export const projectTypes = [
-  "Concrete Driveway",
-  "Custom Patio",
-  "Walkway / Pathway",
-  "Concrete Slab / Pad",
-  "Backyard Transformation",
-  "Landscape Design",
-  "Artificial Turf",
-  "Not sure yet",
-];
-
+/** Primary navigation — real routes (multi-page site). */
 export const nav = [
-  { label: "Build", href: "#build" },
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Materials", href: "/materials" },
+  { label: "Capabilities", href: "/#capabilities" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
+/**
+ * Business details — PLACEHOLDERS. Replace with the real company info before
+ * launch. Phone/email/address currently point at stand-in values.
+ */
 export const contact = {
-  phone: "(916) 776-3726",
-  email: "phantomlandscapingdesign@gmail.com",
-  serviceArea: "Serving Northern California",
+  phone: "(916) 776-3726", // TODO: replace with the real counter number
+  email: "quotes@phantomsupplyco.com", // TODO: replace with a real inbox
+  address: {
+    line1: "1200 Industrial Way", // TODO: real counter / will-call address
+    city: "Sacramento",
+    state: "CA",
+    zip: "95811",
+  },
+  hours: [
+    { days: "Mon – Fri", time: "6:30 AM – 4:30 PM" },
+    { days: "Saturday", time: "7:00 AM – 12:00 PM" },
+    { days: "Sunday", time: "Closed" },
+  ],
+  serviceArea:
+    "Serving contractors across Northern California and the greater Bay Area",
 };
 
-export const brand = {
-  name: "Phantom Landscaping and Design",
-  short: "Phantom",
-  tagline: "Built beautiful. Built to last.",
-};
+export const socials = ["Instagram", "Facebook", "LinkedIn", "Google"];

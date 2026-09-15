@@ -22,16 +22,17 @@ export const runtime = "nodejs";
  */
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const FROM_EMAIL = process.env.FROM_EMAIL || "Phantom Leads <onboarding@resend.dev>";
+const FROM_EMAIL = process.env.FROM_EMAIL || "Phantom Supply Co. <onboarding@resend.dev>";
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
 const NOTIFY_PHONE = process.env.NOTIFY_PHONE;
 const SMS_GATEWAY_DOMAIN = process.env.SMS_GATEWAY_DOMAIN || "tmomail.net";
 
 type Lead = {
   name?: string;
+  company?: string;
   email?: string;
   phone?: string;
-  projectType?: string;
+  category?: string;
   message?: string;
 };
 
@@ -43,7 +44,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
-  const { name, email, phone, projectType, message } = lead;
+  const { name, company, email, phone, category, message } = lead;
 
   // Basic validation
   if (!name?.trim() || !email?.trim()) {
@@ -62,20 +63,21 @@ export async function POST(req: Request) {
   const resend = new Resend(RESEND_API_KEY);
 
   const fullBody = [
-    "New quote request from the Phantom website:",
+    "New quote request from the Phantom Supply Co. website:",
     "",
-    `Name:    ${name}`,
-    `Phone:   ${phone || "—"}`,
-    `Email:   ${email}`,
-    `Project: ${projectType || "—"}`,
-    message ? `\nMessage:\n${message}` : "",
+    `Name:     ${name}`,
+    `Company:  ${company || "—"}`,
+    `Phone:    ${phone || "—"}`,
+    `Email:    ${email}`,
+    `Category: ${category || "—"}`,
+    message ? `\nDetails:\n${message}` : "",
   ]
     .join("\n")
     .trim();
 
   // Keep the text version short — carrier gateways truncate aggressively.
-  const smsBody = `New lead: ${name}${phone ? " " + phone : ""}${
-    projectType ? " — " + projectType : ""
+  const smsBody = `New quote req: ${name}${phone ? " " + phone : ""}${
+    category ? " — " + category : ""
   }`;
 
   const sends: Promise<unknown>[] = [];
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
           from: FROM_EMAIL,
           to: NOTIFY_EMAIL,
           replyTo: email,
-          subject: `🟢 New lead: ${name}${projectType ? " — " + projectType : ""}`,
+          subject: `🔧 New quote request: ${name}${category ? " — " + category : ""}`,
           text: fullBody,
         })
         .then((r) => {
@@ -103,7 +105,7 @@ export async function POST(req: Request) {
         .send({
           from: FROM_EMAIL,
           to: `${NOTIFY_PHONE}@${SMS_GATEWAY_DOMAIN}`,
-          subject: "New Phantom lead",
+          subject: "New Phantom Supply quote request",
           text: smsBody,
         })
         .then((r) => {

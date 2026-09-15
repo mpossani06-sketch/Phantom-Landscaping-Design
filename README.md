@@ -1,11 +1,18 @@
-# Phantom Landscaping and Design
+# Phantom Supply Co.
 
-A bold, modern marketing site for **Phantom Landscaping and Design** — a premium
-California outdoor-transformation brand (artificial turf, concrete hardscapes,
-pavers, and landscape design).
+A bold, modern marketing + catalog site for **Phantom Supply Co.** — a
+commercial **plumbing and construction materials** supplier serving contractors
+(pipe, fittings, valves, water heaters, fixtures, drainage, fire protection,
+water works, and more).
 
 Built with **Next.js (App Router) + TypeScript**, **Tailwind CSS**, and
-**Framer Motion**.
+**Framer Motion**. Image-light by design: the UI is inline SVG icons, type, and
+CSS — no external image hosts, no broken stock photos.
+
+> **Note:** This project started from a landscaping starter template and was
+> rebuilt into a supply-company site. It is an **original** work — structure and
+> industry-standard product categories only; no copy, branding, or design is
+> copied from any other supplier's website.
 
 ## Getting started
 
@@ -18,68 +25,73 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command         | What it does                          |
-| --------------- | ------------------------------------- |
-| `npm run dev`   | Start the dev server                  |
-| `npm run build` | Production build                      |
-| `npm start`     | Run the production build              |
-| `npm run lint`  | Lint with `eslint-config-next`        |
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm run dev`   | Start the dev server             |
+| `npm run build` | Production build                 |
+| `npm start`     | Run the production build         |
+| `npm run lint`  | Lint with `eslint-config-next`   |
 
 ## Project structure
 
 ```
 app/
-  layout.tsx        # Fonts, SEO + OpenGraph metadata
-  page.tsx          # Single landing page — assembles all sections
-  globals.css       # Tailwind layers + brand component classes
-  icon.png          # Favicon (generated from the logo)
+  layout.tsx              # Fonts, SEO + OpenGraph metadata
+  page.tsx                # Home — hero, capabilities, category preview, etc.
+  globals.css             # Tailwind layers + brand component classes
+  materials/
+    page.tsx              # Full catalog (all categories)
+    [slug]/page.tsx       # One page per category (statically generated)
+  about/page.tsx          # About + who we serve + service area
+  contact/page.tsx        # Contact + quote form (reads ?category= to prefill)
+  api/contact/route.ts    # Optional server-side notification path (Resend)
 components/
-  Navbar.tsx        # Sticky nav, transparent→charcoal on scroll, mobile menu
-  Hero.tsx          # Full-viewport hero with entrance animation
-  Services.tsx      # Bold services card grid
-  Process.tsx       # Consult → Design → Build → Reveal
-  Work.tsx          # Before/after sliders + hover-zoom gallery
-  WhyPhantom.tsx    # Value props
-  Testimonials.tsx  # 3 review cards
-  CTABand.tsx       # Full-width green call-to-action
-  Contact.tsx       # Quote form (placeholder handler) + contact details
-  Footer.tsx        # Logo, nav, services, socials
-  Logo.tsx          # Reusable brand lockup (uses public/logo.png)
+  Navbar.tsx              # Sticky multi-page nav (transparent→white on scroll)
+  Hero.tsx                # Blueprint-grid hero
+  Marquee.tsx             # Scrolling materials strip
+  Capabilities.tsx        # How we supply (delivery, will-call, accounts…)
+  CategoryGrid.tsx        # Reusable category card grid
+  WhyUs.tsx               # Value props (dark section)
+  OrderProcess.tsx        # How to order — 4 steps
+  Testimonials.tsx        # Contractor reviews
+  CTABand.tsx             # Full-width call-to-action
+  Contact.tsx             # Quote form (Web3Forms) + counter details
+  PageHeader.tsx          # Reusable dark subpage header + breadcrumbs
+  Footer.tsx              # Brand, nav, materials, contact
+  Logo.tsx                # Inline-SVG brand lockup (no image dependency)
   ui/
-    BeforeAfterSlider.tsx  # Draggable before/after comparison
-    Reveal.tsx             # Scroll-triggered fade/slide-up
-    icons.tsx              # Inline SVG icon set
+    Reveal.tsx            # Scroll-triggered fade/slide-up
+    icons.tsx             # Trade line-icon set
 lib/
-  data.ts           # All copy, services, testimonials, contact info
-public/
-  logo.png          # Your brand badge
+  data.ts                 # ALL copy, categories, capabilities, contact info
 ```
 
 ## What to customize
 
-Most edits live in **`lib/data.ts`** (copy, services, testimonials, phone/email)
-and the brand colors/fonts in **`tailwind.config.ts`**. Beyond that:
+Almost everything lives in **`lib/data.ts`** — brand name, tagline, the 12
+material categories (and the product lines under each), capabilities, value
+props, testimonials, and contact details.
 
-- **Photos** — placeholders pull from Unsplash. Search for `images.unsplash.com`
-  and the `// swap in real photo` comments. Drop your own (e.g. Higgsfield)
-  shots in `public/images/` and point `next/image` at the local paths.
-  Then remove the `remotePatterns` block in `next.config.mjs`.
-- **Before/after pairs** — edit the `beforeAfter` array in `components/Work.tsx`
-  with matched same-angle photos.
-- **Contact form endpoint** — see the `TODO` in `components/Contact.tsx`
-  (`handleSubmit`). Wire it to a Route Handler, Formspree, Resend, or a CRM.
-- **Phone, email, service area** — `contact` in `lib/data.ts`.
-- **Social links** — the `socials` placeholders in `components/Footer.tsx`.
-- **Domain / OG image** — `siteUrl` and the OpenGraph image in `app/layout.tsx`.
+- **Business details** — `contact` in `lib/data.ts` currently holds
+  **placeholder** phone, email, address, and hours. Replace them with the real
+  ones (search for `TODO`).
+- **Brand name** — `brand` in `lib/data.ts` (`Phantom Supply Co.`).
+- **Quote-form inbox** — `WEB3FORMS_KEY` in `components/Contact.tsx`. See
+  `NOTIFICATIONS.md`. The committed key is a placeholder — swap it.
+- **Colors / fonts** — `tailwind.config.ts` (palette) and `app/layout.tsx`
+  (fonts).
+- **Domain / SEO** — `siteUrl` and OpenGraph in `app/layout.tsx`; add a branded
+  `/public/og.png`.
+- **Favicon** — `app/icon.png` is still the starter mark; replace it.
 
 ## Brand
 
-| Token       | Value     | Use                         |
-| ----------- | --------- | --------------------------- |
-| `charcoal`  | `#161616` | Concrete / near-black       |
-| `bone`      | `#F5F2EC` | Off-white background        |
-| `turf`      | `#1F7A3D` | Primary accent (turf green) |
-| `sand`      | `#C9A66B` | Secondary accent            |
+| Token      | Value     | Use                          |
+| ---------- | --------- | ---------------------------- |
+| `ink`      | `#14181D` | Steel near-black surfaces    |
+| `concrete` | `#F4F3EF` | Off-white background         |
+| `steel`    | `#0E5C9C` | Primary accent (trade blue)  |
+| `safety`   | `#EE6C1A` | Secondary accent (orange)    |
 
 Display font: **Bricolage Grotesque** (with **Anton** for max-impact numerals).
 Body font: **Inter**. All loaded via `next/font` — no extra setup.

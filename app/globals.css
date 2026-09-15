@@ -9,88 +9,71 @@
 
   html {
     scroll-behavior: smooth;
-    /* Account for the sticky nav when jumping to anchors */
-    scroll-padding-top: 5rem;
+    /* Clear the sticky header when jumping to anchors */
+    scroll-padding-top: 6rem;
   }
 
   body {
-    /* Clean, premium light base */
-    @apply bg-white text-charcoal font-body antialiased;
+    @apply bg-white text-ink font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    @apply bg-turf text-bone;
+    @apply bg-brand/15;
   }
 
-  /* Tight display headings by default */
   h1,
   h2,
   h3 {
-    @apply font-display tracking-tight;
+    @apply font-semibold tracking-tight;
   }
 }
 
 @layer components {
   .container-px {
-    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-container px-5 sm:px-8;
   }
 
-  /* Section eyebrow / kicker label */
-  .kicker {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-turf;
+  /* Small uppercase label above a heading */
+  .eyebrow {
+    @apply inline-block text-xs font-semibold uppercase tracking-wider text-brand;
   }
 
-  .kicker::before {
-    content: "";
-    @apply h-px w-8 bg-turf;
-  }
-
-  /* Big section heading helper */
+  /* Standard section heading */
   .section-title {
-    @apply text-balance font-display text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl;
+    @apply text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl;
   }
 
-  /* Elevated light card */
-  .card-light {
-    @apply rounded-3xl border border-charcoal/10 bg-white transition-all duration-300;
-  }
-
-  /* Primary pill button */
+  /* Buttons — rectangular, calm, one accent */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wide transition-all duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:ring-turf;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2;
   }
 
   .btn-primary {
-    @apply btn bg-turf text-bone hover:bg-turf-dark hover:-translate-y-0.5 hover:shadow-xl hover:shadow-turf/25;
+    @apply btn bg-brand text-white hover:bg-brand-dark;
   }
 
-  .btn-light {
-    @apply btn bg-white text-charcoal ring-1 ring-charcoal/10 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10;
-  }
-
-  .btn-outline {
-    @apply btn border border-charcoal/25 bg-transparent text-charcoal hover:border-charcoal hover:bg-charcoal/5 hover:-translate-y-0.5;
+  .btn-secondary {
+    @apply btn border border-line bg-white text-ink hover:bg-paper;
   }
 
   .btn-dark {
-    @apply btn bg-charcoal text-bone hover:bg-charcoal-700 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20;
+    @apply btn bg-ink text-white hover:bg-black;
+  }
+
+  /* Ghost button for use on dark (ink) surfaces */
+  .btn-ondark {
+    @apply btn border border-white/25 bg-transparent text-white hover:bg-white/10;
+  }
+
+  /* Bordered surface card */
+  .card {
+    @apply rounded-lg border border-line bg-white;
   }
 }
 
 @layer utilities {
-  /* Subtle concrete grain overlay — drop onto dark sections */
-  .texture-grain::after {
-    content: "";
-    @apply pointer-events-none absolute inset-0 bg-grain opacity-[0.05] mix-blend-overlay;
-  }
-
   .text-balance {
     text-wrap: balance;
-  }
-
-  /* Hairline separator between stacked light sections */
-  .edge-top {
-    @apply border-t border-charcoal/10;
   }
 }
